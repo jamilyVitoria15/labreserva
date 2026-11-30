@@ -4,4 +4,13 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
          version="6.1">
   <display-name>LabReserva</display-name>
+
+  <!-- ===== Filtros (F05) ===== -->
+
+  <!-- ===== Listeners (F06) ===== -->
+
+  <!-- ===== Sessão (S02) ===== -->
+
+  <!-- ===== Páginas de erro (W06) ===== -->
+
 </web-app>
