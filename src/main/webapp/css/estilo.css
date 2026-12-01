@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2933; background: #f5f7fa; }
+.topo { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+        padding: .75rem 1.5rem; background: #1b5e20; color: #fff; }
+.topo a { color: #fff; text-decoration: none; }
+.marca { font-weight: 700; font-size: 1.2rem; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 1rem; flex: 1; }
+.topo form.inline { display: inline; margin: 0; }
+.conteudo { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+.rodape { text-align: center; padding: 1.5rem; color: #6b7280; font-size: .85rem; }
+.aviso { padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.aviso.sucesso { background: #e8f5e9; border: 1px solid #66bb6a; }
+.aviso.erro { background: #fdecea; border: 1px solid #ef5350; }
+.aviso ul { margin: 0; padding-left: 1.2rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .5rem .75rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
+label { display: block; margin-top: .75rem; font-weight: 600; }
+input, select, textarea { width: 100%; padding: .5rem; margin-top: .25rem; }
+button, .botao { margin-top: 1rem; padding: .5rem 1.25rem; background: #1b5e20; color: #fff;
+                 border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
