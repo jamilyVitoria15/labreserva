@@ -74,7 +74,52 @@ public class ReservaService {
         });
     }
 
-    // @@J06@@
+    /**
+     * J06: reserva recorrente (professor e administrador): a mesma faixa, toda semana,
+     * por 2 a 8 semanas. É tudo ou nada: se qualquer semana conflitar, nenhuma reserva é gravada
+     * e o erro informa as datas que falharam.
+     * As regras de formato (inclusive a antecedência de 30 dias) valem para a PRIMEIRA data;
+     * as semanas seguintes só precisam estar livres.
+     */
+    public List<Reserva> reservarRecorrente(Usuario usuario, Reserva modelo, int semanas) {
+        exigirUsuario(usuario);
+        if (usuario.getPerfil() == Perfil.ALUNO) {
+            throw new AcessoNegadoException(
+                    "Apenas professores e administradores podem criar reservas recorrentes.");
+        }
+        exigirDadosBasicos(modelo);
+        if (semanas < MIN_SEMANAS || semanas > MAX_SEMANAS) {
+            throw new RegraNegocioException(
+                    "A recorrência deve ter de " + MIN_SEMANAS + " a " + MAX_SEMANAS + " semanas.");
+        }
+        String grupo = UUID.randomUUID().toString();
+        return emTransacao(con -> {
+            Laboratorio lab = bloquearLaboratorio(con, modelo.getLaboratorioId());
+            validarRegras(usuario, modelo, lab);
+            ReservaDAO reservas = new ReservaDAO(con);
+            List<Reserva> ocorrencias = new ArrayList<>();
+            List<String> datasComConflito = new ArrayList<>();
+            for (int i = 0; i < semanas; i++) {
+                LocalDate data = modelo.getData().plusWeeks(i);
+                if (!reservas.listarConflitantes(lab.getId(), data,
+                        modelo.getHoraInicio(), modelo.getHoraFim()).isEmpty()) {
+                    datasComConflito.add(data.format(DATA_BR));
+                }
+                ocorrencias.add(montarReserva(usuario, modelo, data, StatusReserva.CONFIRMADA, grupo));
+            }
+            if (!datasComConflito.isEmpty()) {
+                throw new ConflitoHorarioException(
+                        "Recorrência não criada: há conflito de horário nas datas "
+                                + String.join(", ", datasComConflito) + ".", datasComConflito);
+            }
+            List<Reserva> salvas = new ArrayList<>();
+            for (Reserva ocorrencia : ocorrencias) {
+                salvas.add(reservas.inserir(ocorrencia));
+            }
+            return salvas;
+        });
+    }
+
 
     // @@J07@@
 
