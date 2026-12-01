@@ -121,7 +121,34 @@ public class ReservaService {
     }
 
 
-    // @@J07@@
+    /**
+     * J07: aprova uma reserva pendente. Verifica os conflitos DE NOVO (a situação pode ter mudado
+     * desde o pedido) e altera o status na mesma transação.
+     */
+    public Reserva aprovar(Usuario admin, int reservaId) {
+        exigirAdmin(admin);
+        return emTransacao(con -> {
+            ReservaDAO reservas = new ReservaDAO(con);
+            Reserva reserva = reservas.buscarPorId(reservaId)
+                    .orElseThrow(() -> new RecursoNaoEncontradoException("Reserva não encontrada."));
+            // Trava o laboratório e só então relê a reserva: ela pode ter mudado enquanto esperávamos.
+            bloquearLaboratorio(con, reserva.getLaboratorioId());
+            reserva = reservas.buscarPorId(reservaId)
+                    .orElseThrow(() -> new RecursoNaoEncontradoException("Reserva não encontrada."));
+            if (reserva.getStatus() != StatusReserva.PENDENTE) {
+                throw new RegraNegocioException("Só é possível aprovar reservas pendentes.");
+            }
+            if (!reservas.listarConflitantes(reserva.getLaboratorioId(), reserva.getData(),
+                    reserva.getHoraInicio(), reserva.getHoraFim(), reserva.getId()).isEmpty()) {
+                throw new ConflitoHorarioException(
+                        "Não é possível aprovar: o horário conflita com outra reserva ativa.");
+            }
+            reservas.atualizarStatus(reserva.getId(), StatusReserva.CONFIRMADA);
+            reserva.setStatus(StatusReserva.CONFIRMADA);
+            return reserva;
+        });
+    }
+
 
     // @@LEITURAS@@
 
