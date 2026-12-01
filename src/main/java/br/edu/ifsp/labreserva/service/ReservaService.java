@@ -150,7 +150,23 @@ public class ReservaService {
     }
 
 
-    // @@LEITURAS@@
+    /** Agenda de um laboratório entre duas datas (reservas pendentes e confirmadas). */
+    public List<Reserva> agenda(int laboratorioId, LocalDate de, LocalDate ate) {
+        return semTransacao(con -> new ReservaDAO(con).listarAgenda(laboratorioId, de, ate));
+    }
+
+    /** Todas as reservas do usuário autenticado. */
+    public List<Reserva> minhasReservas(Usuario usuario) {
+        exigirUsuario(usuario);
+        return semTransacao(con -> new ReservaDAO(con).listarPorUsuario(usuario.getId()));
+    }
+
+    /** Reservas pendentes de aprovação (somente administrador). */
+    public List<Reserva> pendentes(Usuario admin) {
+        exigirAdmin(admin);
+        return semTransacao(con -> new ReservaDAO(con).listarPendentes());
+    }
+
 
     // ---------- apoio ----------
 
