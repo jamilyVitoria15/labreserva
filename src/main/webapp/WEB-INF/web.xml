@@ -4,4 +4,25 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
          version="6.1">
   <display-name>LabReserva</display-name>
+
+  <!-- ===== Filtros (F05) ===== -->
+
+  <!-- ===== Listeners (F06) ===== -->
+
+  <!-- ===== Sessão (S02) ===== -->
+
+  <!-- ===== Páginas de erro (W06) ===== -->
+  <error-page>
+    <error-code>403</error-code>
+    <location>/WEB-INF/jsp/erro-403.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>404</error-code>
+    <location>/WEB-INF/jsp/erro-404.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/WEB-INF/jsp/erro-500.jsp</location>
+  </error-page>
+
 </web-app>
