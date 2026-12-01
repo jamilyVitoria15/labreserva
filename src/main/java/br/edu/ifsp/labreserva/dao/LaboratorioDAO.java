@@ -86,6 +86,21 @@ public class LaboratorioDAO {
         return labs;
     }
 
+    /**
+     * Busca o laboratório e bloqueia a linha até o fim da transação (SELECT ... FOR UPDATE).
+     * Usado em J05-J07 para serializar as reservas de um mesmo laboratório:
+     * duas requisições simultâneas passam por aqui uma de cada vez.
+     */
+    public Optional<Laboratorio> bloquearPorId(int id) throws SQLException {
+        String sql = "SELECT " + COLUNAS + " FROM laboratorios WHERE id = ? FOR UPDATE";
+        try (PreparedStatement ps = conexao.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(mapear(rs)) : Optional.empty();
+            }
+        }
+    }
+
     private Laboratorio mapear(ResultSet rs) throws SQLException {
         Laboratorio l = new Laboratorio();
         l.setId(rs.getInt("id"));
