@@ -12,6 +12,7 @@ import java.nio.charset.StandardCharsets;
 public final class Cookies {
 
     private static final String EMAIL_LEMBRADO = "emailLembrado";
+    private static final String ULTIMO_LAB = "ultimoLab";
     private static final int TRINTA_DIAS = 30 * 24 * 60 * 60;
 
     private Cookies() {
@@ -32,7 +33,24 @@ public final class Cookies {
         adicionar(req, res, EMAIL_LEMBRADO, "", 0);
     }
 
-    // @@ULTIMO_LAB@@
+    /** S05: id do último laboratório consultado na agenda, ou null se não houver (ou for inválido). */
+    public static Integer lerUltimoLab(HttpServletRequest req) {
+        String valor = ler(req, ULTIMO_LAB);
+        if (valor == null) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(valor);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    /** S05: lembra o último laboratório por 30 dias; sobrevive ao logout e à expiração da sessão. */
+    public static void gravarUltimoLab(HttpServletRequest req, HttpServletResponse res, int laboratorioId) {
+        adicionar(req, res, ULTIMO_LAB, String.valueOf(laboratorioId), TRINTA_DIAS);
+    }
+
 
     private static String ler(HttpServletRequest req, String nome) {
         Cookie[] cookies = req.getCookies();
