@@ -6,6 +6,43 @@
   <display-name>LabReserva</display-name>
 
   <!-- ===== Filtros (F05) ===== -->
+  <!-- A ORDEM dos <filter-mapping> abaixo é a ordem de execução dos filtros:
+       1. Encoding     - primeiro, para tudo (inclusive o log e as mensagens de erro) sair em UTF-8.
+       2. Auditoria    - antes da segurança, para registrar também as requisições recusadas (401/403).
+       3. Autenticação - precisa vir antes da autorização: só dá para checar o perfil de quem está logado.
+       4. Autorização  - por último, já com o usuário identificado. -->
+  <filter>
+    <filter-name>FiltroEncoding</filter-name>
+    <filter-class>br.edu.ifsp.labreserva.filter.FiltroEncoding</filter-class>
+  </filter>
+  <filter>
+    <filter-name>FiltroAuditoria</filter-name>
+    <filter-class>br.edu.ifsp.labreserva.filter.FiltroAuditoria</filter-class>
+  </filter>
+  <filter>
+    <filter-name>FiltroAutenticacao</filter-name>
+    <filter-class>br.edu.ifsp.labreserva.filter.FiltroAutenticacao</filter-class>
+  </filter>
+  <filter>
+    <filter-name>FiltroAutorizacao</filter-name>
+    <filter-class>br.edu.ifsp.labreserva.filter.FiltroAutorizacao</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>FiltroEncoding</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>FiltroAuditoria</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>FiltroAutenticacao</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>FiltroAutorizacao</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
 
   <!-- ===== Listeners (F06) ===== -->
 
