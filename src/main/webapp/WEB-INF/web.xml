@@ -45,6 +45,12 @@
   </filter-mapping>
 
   <!-- ===== Listeners (F06) ===== -->
+  <listener>
+    <listener-class>br.edu.ifsp.labreserva.listener.AplicacaoListener</listener-class>
+  </listener>
+  <listener>
+    <listener-class>br.edu.ifsp.labreserva.listener.SessoesListener</listener-class>
+  </listener>
 
   <!-- ===== Sessão (S02) ===== -->
 
