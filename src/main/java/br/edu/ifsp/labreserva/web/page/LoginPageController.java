@@ -4,6 +4,7 @@ import br.edu.ifsp.labreserva.dto.UsuarioLogado;
 import br.edu.ifsp.labreserva.model.Usuario;
 import br.edu.ifsp.labreserva.service.AplicacaoException;
 import br.edu.ifsp.labreserva.service.AuthService;
+import br.edu.ifsp.labreserva.web.Cookies;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -28,7 +29,7 @@ public class LoginPageController extends HttpServlet {
             res.sendRedirect(req.getContextPath() + "/agenda");
             return;
         }
-        // @@S04_GET@@
+        req.setAttribute("emailLembrado", Cookies.lerEmailLembrado(req));
         encaminhar(req, res);
     }
 
@@ -40,7 +41,11 @@ public class LoginPageController extends HttpServlet {
         try {
             Usuario usuario = authService.autenticar(email, senha);
             iniciarSessao(req, usuario);
-            // @@S04@@
+            if ("1".equals(req.getParameter("lembrar"))) {
+                Cookies.gravarEmailLembrado(req, res, usuario.getEmail());
+            } else {
+                Cookies.apagarEmailLembrado(req, res);
+            }
             res.sendRedirect(req.getContextPath() + "/agenda");   // PRG: sucesso responde com redirect
         } catch (AplicacaoException e) {
             req.setAttribute("erros", List.of(e.getMessage()));    // erro volta ao formulário por forward
