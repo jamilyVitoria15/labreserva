@@ -52,6 +52,7 @@ public class LoginPageController extends HttpServlet {
     /** S03: a sessão guarda apenas id, nome e perfil (UsuarioLogado), nunca a senha. */
     private void iniciarSessao(HttpServletRequest req, Usuario usuario) {
         HttpSession sessao = req.getSession();
+        req.changeSessionId();   // S02: novo identificador após o login (evita fixação de sessão)
         sessao.setAttribute(UsuarioLogado.ATRIBUTO_SESSAO, new UsuarioLogado(usuario));
     }
 
