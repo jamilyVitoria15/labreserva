@@ -1,0 +1,34 @@
+package br.edu.ifsp.labreserva.web.api;
+
+import br.edu.ifsp.labreserva.model.Usuario;
+import br.edu.ifsp.labreserva.service.CredenciaisInvalidasException;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Único lugar que lista os endpoints da API. Para criar um endpoint novo, escreva um Comando
+ * e registre uma linha aqui; o ApiFrontController e o Roteador não mudam.
+ */
+final class RegistroDeComandos {
+
+    private RegistroDeComandos() {
+    }
+
+    static void registrar(Roteador roteador) {
+        // GET /api/sessao: quem está logado (útil para testar autenticação e o 401)
+        roteador.registrar("GET", "/sessao", ctx -> {
+            Usuario usuario = ctx.usuario();
+            if (usuario == null) {
+                throw new CredenciaisInvalidasException("Autenticação necessária.");
+            }
+            Map<String, Object> dados = new LinkedHashMap<>();
+            dados.put("id", usuario.getId());
+            dados.put("nome", usuario.getNome());
+            dados.put("perfil", usuario.getPerfil());
+            return RespostaApi.ok(dados);
+        });
+
+        // @@ENDPOINTS@@ (a etapa A acrescenta aqui os endpoints da tabela 5.2)
+    }
+}
