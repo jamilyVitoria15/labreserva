@@ -2,6 +2,8 @@ package br.edu.ifsp.labreserva.web.api;
 
 import br.edu.ifsp.labreserva.model.Usuario;
 import br.edu.ifsp.labreserva.service.CredenciaisInvalidasException;
+import br.edu.ifsp.labreserva.service.DashboardService;
+import br.edu.ifsp.labreserva.service.DashboardServiceImpl;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -28,6 +30,11 @@ final class RegistroDeComandos {
             dados.put("perfil", usuario.getPerfil());
             return RespostaApi.ok(dados);
         });
+
+        // D02: GET /api/dashboard (ADMIN; o FiltroAutorizacao já barra os demais com 403)
+        DashboardService dashboard = new DashboardServiceImpl();
+        roteador.registrar("GET", "/dashboard",
+                ctx -> RespostaApi.ok(dashboard.montar(ctx.usuario(), ctx.usuariosOnline())));
 
         // @@ENDPOINTS@@ (a etapa A acrescenta aqui os endpoints da tabela 5.2)
     }

@@ -64,6 +64,12 @@ public final class ContextoApi {
         }
     }
 
+    /** Quantos usuários autenticados estão on-line (contador mantido pelo SessoesListener). */
+    public int usuariosOnline() {
+        Object contador = requisicao.getServletContext().getAttribute("usuariosOnline");
+        return contador instanceof java.util.concurrent.atomic.AtomicInteger n ? n.get() : 0;
+    }
+
     /** Usuário da sessão (só id, nome e perfil), ou null se não houver sessão. */
     public Usuario usuario() {
         HttpSession sessao = requisicao.getSession(false);
