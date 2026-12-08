@@ -1,5 +1,6 @@
 package br.edu.ifsp.labreserva.cli;
 
+import br.edu.ifsp.labreserva.dao.ConnectionFactory;
 import br.edu.ifsp.labreserva.model.Laboratorio;
 import br.edu.ifsp.labreserva.model.Reserva;
 import br.edu.ifsp.labreserva.model.Usuario;
@@ -49,6 +50,7 @@ public final class ImportadorReservas {
             System.exit(2);
         }
         Path arquivo = Path.of(args[0]);
+        ConnectionFactory.usar(ConexaoCli.criar());   // N02: sem JNDI fora do Tomcat
         String senha = args.length > 2 ? args[2] : lerSenha();
 
         Usuario admin;
