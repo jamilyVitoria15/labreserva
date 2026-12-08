@@ -6,8 +6,10 @@ import br.edu.ifsp.labreserva.model.Usuario;
 import br.edu.ifsp.labreserva.model.enums.StatusReserva;
 import br.edu.ifsp.labreserva.service.AplicacaoException;
 import br.edu.ifsp.labreserva.service.LaboratorioService;
+import br.edu.ifsp.labreserva.service.LaboratorioServiceImpl;
 import br.edu.ifsp.labreserva.service.RecursoNaoEncontradoException;
 import br.edu.ifsp.labreserva.service.ReservaService;
+import br.edu.ifsp.labreserva.service.ReservaServiceImpl;
 import br.edu.ifsp.labreserva.validator.ReservaValidator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -30,8 +32,8 @@ import java.util.List;
 @WebServlet("/reservas/nova")
 public class ReservaNovaPageController extends HttpServlet {
 
-    private final LaboratorioService laboratorios = new LaboratorioService();
-    private final ReservaService reservas = new ReservaService();
+    private final LaboratorioService laboratorios = new LaboratorioServiceImpl();
+    private final ReservaService reservas = new ReservaServiceImpl();
     private final ReservaValidator validator = new ReservaValidator();
 
     @Override

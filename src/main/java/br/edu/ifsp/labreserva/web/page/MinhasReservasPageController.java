@@ -1,7 +1,9 @@
 package br.edu.ifsp.labreserva.web.page;
 
 import br.edu.ifsp.labreserva.service.LaboratorioService;
+import br.edu.ifsp.labreserva.service.LaboratorioServiceImpl;
 import br.edu.ifsp.labreserva.service.ReservaService;
+import br.edu.ifsp.labreserva.service.ReservaServiceImpl;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,8 +17,8 @@ import java.util.Set;
 @WebServlet("/minhas-reservas")
 public class MinhasReservasPageController extends HttpServlet {
 
-    private final ReservaService reservas = new ReservaService();
-    private final LaboratorioService laboratorios = new LaboratorioService();
+    private final ReservaService reservas = new ReservaServiceImpl();
+    private final LaboratorioService laboratorios = new LaboratorioServiceImpl();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
