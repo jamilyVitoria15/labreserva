@@ -174,6 +174,54 @@ public class ReservaServiceImpl implements ReservaService {
     }
 
 
+    @Override
+    public Reserva cancelar(Usuario usuario, int reservaId) {
+        exigirUsuario(usuario);
+        return emTransacao(con -> {
+            ReservaDAO reservas = new ReservaDAO(con);
+            Reserva reserva = reservas.buscarPorId(reservaId)
+                    .orElseThrow(() -> new RecursoNaoEncontradoException("Reserva não encontrada."));
+            bloquearLaboratorio(con, reserva.getLaboratorioId());
+            reserva = reservas.buscarPorId(reservaId)
+                    .orElseThrow(() -> new RecursoNaoEncontradoException("Reserva não encontrada."));
+
+            boolean admin = usuario.getPerfil() == Perfil.ADMIN;
+            if (!admin && reserva.getUsuarioId() != usuario.getId()) {
+                throw new AcessoNegadoException("Você só pode cancelar as suas próprias reservas.");
+            }
+            if (reserva.getStatus() != StatusReserva.PENDENTE && reserva.getStatus() != StatusReserva.CONFIRMADA) {
+                throw new RegraNegocioException("Só é possível cancelar reservas pendentes ou confirmadas.");
+            }
+            LocalDateTime inicio = LocalDateTime.of(reserva.getData(), reserva.getHoraInicio());
+            if (!admin && LocalDateTime.now(relogio).isAfter(inicio.minusHours(1))) {
+                throw new RegraNegocioException(
+                        "O cancelamento só é permitido até 1 hora antes do início; depois disso, apenas o administrador.");
+            }
+            reservas.atualizarStatus(reserva.getId(), StatusReserva.CANCELADA);
+            reserva.setStatus(StatusReserva.CANCELADA);
+            return reserva;
+        });
+    }
+
+    @Override
+    public Reserva recusar(Usuario admin, int reservaId) {
+        exigirAdmin(admin);
+        return emTransacao(con -> {
+            ReservaDAO reservas = new ReservaDAO(con);
+            Reserva reserva = reservas.buscarPorId(reservaId)
+                    .orElseThrow(() -> new RecursoNaoEncontradoException("Reserva não encontrada."));
+            bloquearLaboratorio(con, reserva.getLaboratorioId());
+            reserva = reservas.buscarPorId(reservaId)
+                    .orElseThrow(() -> new RecursoNaoEncontradoException("Reserva não encontrada."));
+            if (reserva.getStatus() != StatusReserva.PENDENTE) {
+                throw new RegraNegocioException("Só é possível recusar reservas pendentes.");
+            }
+            reservas.atualizarStatus(reserva.getId(), StatusReserva.RECUSADA);
+            reserva.setStatus(StatusReserva.RECUSADA);
+            return reserva;
+        });
+    }
+
     // ---------- apoio ----------
 
     private void exigirUsuario(Usuario usuario) {

@@ -41,4 +41,13 @@ public interface ReservaService {
 
     /** Reservas pendentes de aprovação (somente administrador). */
     List<Reserva> pendentes(Usuario admin);
+
+    /**
+     * Regra 6: o dono cancela até 1 hora antes do início; depois disso, só o administrador,
+     * que cancela qualquer reserva a qualquer momento. A reserva cancelada libera a faixa.
+     */
+    Reserva cancelar(Usuario usuario, int reservaId);
+
+    /** Regra 7: o administrador recusa uma reserva pendente. */
+    Reserva recusar(Usuario admin, int reservaId);
 }
