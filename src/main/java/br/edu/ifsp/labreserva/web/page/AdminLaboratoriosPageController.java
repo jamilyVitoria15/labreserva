@@ -4,6 +4,7 @@ import br.edu.ifsp.labreserva.model.Laboratorio;
 import br.edu.ifsp.labreserva.model.Usuario;
 import br.edu.ifsp.labreserva.service.AplicacaoException;
 import br.edu.ifsp.labreserva.service.LaboratorioService;
+import br.edu.ifsp.labreserva.service.LaboratorioServiceImpl;
 import br.edu.ifsp.labreserva.validator.LaboratorioValidator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,7 +20,7 @@ import java.util.List;
 @WebServlet("/admin/laboratorios")
 public class AdminLaboratoriosPageController extends HttpServlet {
 
-    private final LaboratorioService laboratorios = new LaboratorioService();
+    private final LaboratorioService laboratorios = new LaboratorioServiceImpl();
     private final LaboratorioValidator validator = new LaboratorioValidator();
 
     @Override

@@ -4,7 +4,9 @@ import br.edu.ifsp.labreserva.model.Laboratorio;
 import br.edu.ifsp.labreserva.model.Reserva;
 import br.edu.ifsp.labreserva.model.enums.StatusReserva;
 import br.edu.ifsp.labreserva.service.LaboratorioService;
+import br.edu.ifsp.labreserva.service.LaboratorioServiceImpl;
 import br.edu.ifsp.labreserva.service.ReservaService;
+import br.edu.ifsp.labreserva.service.ReservaServiceImpl;
 import br.edu.ifsp.labreserva.web.Cookies;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -37,8 +39,8 @@ public class AgendaPageController extends HttpServlet {
     private static final int ULTIMA_HORA = 22;   // a última linha é 22:00 (a reserva termina às 23:00)
     private static final int DIAS_UTEIS = 5;
 
-    private final LaboratorioService laboratorios = new LaboratorioService();
-    private final ReservaService reservas = new ReservaService();
+    private final LaboratorioService laboratorios = new LaboratorioServiceImpl();
+    private final ReservaService reservas = new ReservaServiceImpl();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res)

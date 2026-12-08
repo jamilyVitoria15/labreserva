@@ -4,7 +4,9 @@ import br.edu.ifsp.labreserva.model.Reserva;
 import br.edu.ifsp.labreserva.model.Usuario;
 import br.edu.ifsp.labreserva.service.AplicacaoException;
 import br.edu.ifsp.labreserva.service.LaboratorioService;
+import br.edu.ifsp.labreserva.service.LaboratorioServiceImpl;
 import br.edu.ifsp.labreserva.service.ReservaService;
+import br.edu.ifsp.labreserva.service.ReservaServiceImpl;
 import br.edu.ifsp.labreserva.service.UsuarioService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -21,8 +23,8 @@ import java.util.stream.Collectors;
 @WebServlet("/admin/pendentes")
 public class AdminPendentesPageController extends HttpServlet {
 
-    private final ReservaService reservas = new ReservaService();
-    private final LaboratorioService laboratorios = new LaboratorioService();
+    private final ReservaService reservas = new ReservaServiceImpl();
+    private final LaboratorioService laboratorios = new LaboratorioServiceImpl();
     private final UsuarioService usuarios = new UsuarioService();
 
     @Override
