@@ -27,6 +27,11 @@ public final class ConnectionFactory {
         dataSource = fonte;
     }
 
+    /**
+     * N03: devolve uma conexão do pool. Close() NÃO fecha a conexão física, só a devolve ao pool.
+     * Por isso todo chamador usa try-with-resources (try (Connection con = ConnectionFactory.obter())):
+     * a conexão volta ao pool inclusive quando ocorre exceção, e o pool não se esgota.
+     */
     public static Connection obter() throws SQLException {
         return fonte().getConnection();
     }
