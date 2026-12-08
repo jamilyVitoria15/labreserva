@@ -8,7 +8,7 @@ import java.sql.SQLException;
 
 /**
  * N02: as conexões vêm do pool (DataSource) declarado no META-INF/context.xml e obtido por JNDI.
- * Não há DriverManager neste código.
+ * Esta classe não abre conexões diretamente com o driver.
  *
  * Fora do Tomcat (o importador de linha de comando) não existe JNDI; ele informa o seu próprio
  * DataSource com {@link #usar(DataSource)} antes de usar os serviços.
