@@ -109,6 +109,28 @@ public class ReservaDAO {
         }
     }
 
+    /** A01: todas as reservas, com filtros opcionais de status e laboratório (uso do administrador). */
+    public List<Reserva> listarTodas(StatusReserva status, Integer laboratorioId) throws SQLException {
+        StringBuilder sql = new StringBuilder("SELECT " + COLUNAS + " FROM reservas WHERE 1 = 1");
+        if (status != null) {
+            sql.append(" AND status = ?");
+        }
+        if (laboratorioId != null) {
+            sql.append(" AND laboratorio_id = ?");
+        }
+        sql.append(" ORDER BY data DESC, hora_inicio DESC, id DESC");
+        try (PreparedStatement ps = conexao.prepareStatement(sql.toString())) {
+            int i = 1;
+            if (status != null) {
+                ps.setString(i++, status.name());
+            }
+            if (laboratorioId != null) {
+                ps.setInt(i, laboratorioId);
+            }
+            return executarLista(ps);
+        }
+    }
+
     /** J03: reservas ativas que se sobrepõem a uma faixa de horário. */
     public List<Reserva> listarConflitantes(int laboratorioId, LocalDate data,
                                             LocalTime inicio, LocalTime fim) throws SQLException {
