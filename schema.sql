@@ -61,12 +61,12 @@ CREATE TABLE reservas (
 SET NAMES utf8mb4;
 
 INSERT INTO usuarios (id, nome, email, senha_hash, perfil) VALUES
-  (1, 'Administrador do Sistema', 'admin@labreserva.com',         '$2a$10$abcdefghijklmnopqrstuu4GiwOG/hJykbcxOdaNQqlq2A2t0sW0m', 'ADMIN'),
-  (2, 'Carlos Silva',             'carlos.silva@labreserva.com',  '$2a$10$abcdefghijklmnopqrstuu4GiwOG/hJykbcxOdaNQqlq2A2t0sW0m', 'PROFESSOR'),
-  (3, 'Marina Souza',             'marina.souza@labreserva.com',  '$2a$10$abcdefghijklmnopqrstuu4GiwOG/hJykbcxOdaNQqlq2A2t0sW0m', 'PROFESSOR'),
-  (4, 'Ana Lima',                 'ana.lima@labreserva.com',      '$2a$10$abcdefghijklmnopqrstuu4GiwOG/hJykbcxOdaNQqlq2A2t0sW0m', 'ALUNO'),
-  (5, 'Bruno Costa',              'bruno.costa@labreserva.com',   '$2a$10$abcdefghijklmnopqrstuu4GiwOG/hJykbcxOdaNQqlq2A2t0sW0m', 'ALUNO'),
-  (6, 'Carla Mendes',             'carla.mendes@labreserva.com',  '$2a$10$abcdefghijklmnopqrstuu4GiwOG/hJykbcxOdaNQqlq2A2t0sW0m', 'ALUNO');
+  (1, 'Administrador do Sistema', 'admin@labreserva.com',         '$2a$10$.Xp5/SdRr4O1qawq9/r16.IXoXBtXv60o5u9FcpeqdlBiOBtcnpKC', 'ADMIN'),
+  (2, 'Carlos Silva',             'carlos.silva@labreserva.com',  '$2a$10$.Xp5/SdRr4O1qawq9/r16.IXoXBtXv60o5u9FcpeqdlBiOBtcnpKC', 'PROFESSOR'),
+  (3, 'Marina Souza',             'marina.souza@labreserva.com',  '$2a$10$.Xp5/SdRr4O1qawq9/r16.IXoXBtXv60o5u9FcpeqdlBiOBtcnpKC', 'PROFESSOR'),
+  (4, 'Ana Lima',                 'ana.lima@labreserva.com',      '$2a$10$.Xp5/SdRr4O1qawq9/r16.IXoXBtXv60o5u9FcpeqdlBiOBtcnpKC', 'ALUNO'),
+  (5, 'Bruno Costa',              'bruno.costa@labreserva.com',   '$2a$10$.Xp5/SdRr4O1qawq9/r16.IXoXBtXv60o5u9FcpeqdlBiOBtcnpKC', 'ALUNO'),
+  (6, 'Carla Mendes',             'carla.mendes@labreserva.com',  '$2a$10$.Xp5/SdRr4O1qawq9/r16.IXoXBtXv60o5u9FcpeqdlBiOBtcnpKC', 'ALUNO');
 
 INSERT INTO laboratorios (id, codigo, nome, capacidade, recursos, ativo) VALUES
   (1, 'LAB01', 'Laboratório de Informática 1', 30, '30 computadores e projetor',               TRUE),
