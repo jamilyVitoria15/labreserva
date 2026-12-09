@@ -16,7 +16,7 @@ O LabReserva é um sistema web de reserva de laboratórios de informática do IF
 |---|---|
 | Banco de dados | MySQL 8 |
 | Java | 17 |
-| Servidor | Apache Tomcat 11 (Jakarta Servlet 6.1) |
+| Servidor | Apache Tomcat 10 (Jakarta Servlet 6.0) |
 | Driver JDBC | mysql-connector-j 9.1.0 |
 | JSTL | Jakarta JSTL 3.0.2 (`jakarta.tags.core`), implementação GlassFish 3.0.1 |
 | Gson | 2.11.0 |
