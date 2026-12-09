@@ -55,7 +55,6 @@ Acesse `http://localhost:8080/labreserva/login`. Se o Tomcat acusar `Cannot load
 O `cli.ImportadorReservas` roda fora do Tomcat e importa reservas de um CSV, uma por linha, usando a mesma operação de serviço da web (`ReservaService.reservar`). Ele informa o resultado de cada linha e continua depois de um erro.
 
 Formato do CSV (separador `;`, linhas em branco ou iniciadas por `#` são ignoradas):
-
 laboratorio;data;hora_inicio;hora_fim;participantes;finalidade
 LAB01;2027-03-08;08:00;10:00;25;Aula de Banco de Dados
 
