@@ -190,5 +190,5 @@ Projeto desenvolvido em dupla.
 
 | Nome | Prontuário | Temas |
 |---|---|---|
-| Jamily Vitoria Ribeiro Sobrinho | AQ3036715 | J (JDBC, DAO e transações), F (filtros e listeners), L (service layer e importador), N (JNDI e pool), README |
-| Grazielle Maria Silva | AQ3038441 | W (padrões web), S (sessões e cookies), D (DTO, dashboard e API pública), A (API e Postman), README |
+| Jamily Vitoria Ribeiro Sobrinho | AQ3036715 | J (JDBC, DAO e transações), F (filtros e listeners), S (sessões e cookies), L (service layer e importador), N (JNDI e pool), README |
+| Grazielle Maria Silva | AQ3038441 | W (padrões web), D (DTO, dashboard e API pública), A (API e Postman), README |
