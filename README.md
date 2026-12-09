@@ -132,3 +132,63 @@ A aplicação web obtém conexões por **JNDI** (`java:comp/env/jdbc/LabReservaD
 
 - **Antecedência na recorrência**: a regra de no máximo 30 dias à frente vale para a **primeira** ocorrência. As demais (até 8 semanas) seguem a mesma faixa semanal.
 - **Dashboard**: a ocupação da semana é calculada sobre 80 horas por laboratório (segunda a sexta, 16 horas por dia), contando reservas `PENDENTE` e `CONFIRMADA`, com `GROUP BY` no banco.
+
+## API e Postman
+
+Os arquivos estão em `postman/`: `LabReserva.postman_collection.json` e `LabReserva.postman_environment.json`.
+
+1. No Postman, **Import** dos dois arquivos e escolha o ambiente **LabReserva** (confira o `baseUrl`).
+2. Recrie o banco (`mysql -u root -p < schema.sql`) e deixe o Tomcat rodando.
+3. Abra a coleção, clique em **Run**, mantenha todas as requisições marcadas na ordem original e clique em **Run LabReserva**. A ordem importa: a sessão é guardada em cookie.
+
+A coleção tem 49 requisições com testes de status (200, 201, 204, 400, 401, 403, 404, 409 e 422).
+
+![Resultado no Collection Runner](docs/img/postman-runner.png)
+
+| Método | Endpoint | Acesso |
+|---|---|---|
+| POST | `/api/auth/login` | todos |
+| POST | `/api/auth/logout` | logado |
+| GET | `/api/auth/me` | logado |
+| GET | `/api/laboratorios` | logado |
+| POST | `/api/laboratorios` | ADMIN |
+| PUT | `/api/laboratorios/{id}` | ADMIN |
+| GET | `/api/reservas` | logado (usuário: as suas; ADMIN: todas, com filtros `status` e `lab`) |
+| POST | `/api/reservas` | logado |
+| POST | `/api/reservas/recorrentes` | PROFESSOR/ADMIN |
+| DELETE | `/api/reservas/{id}` | dono/ADMIN |
+| PATCH | `/api/reservas/{id}/aprovar` | ADMIN |
+| PATCH | `/api/reservas/{id}/recusar` | ADMIN |
+| GET | `/api/dashboard` | ADMIN |
+| GET | `/api/publico/agenda?lab=&data=` | sem login |
+
+Toda resposta de erro da API é JSON no formato `{"erro": "..."}`.
+
+## Telas
+
+| Página | Acesso |
+|---|---|
+| `/login` | público |
+| `/agenda` | logado |
+| `/reservas/nova` | logado |
+| `/minhas-reservas` | logado |
+| `/admin/pendentes` | ADMIN |
+| `/admin/laboratorios` | ADMIN |
+| `/admin/dashboard` | ADMIN |
+
+![Login](docs/img/login.png)
+![Agenda](docs/img/agenda.png)
+![Nova reserva](docs/img/reserva-nova.png)
+![Minhas reservas](docs/img/minhas-reservas.png)
+![Pendentes](docs/img/admin-pendentes.png)
+![Laboratórios](docs/img/admin-laboratorios.png)
+![Dashboard](docs/img/admin-dashboard.png)
+
+## Autores
+
+Projeto desenvolvido em dupla.
+
+| Nome | Prontuário | Temas |
+|---|---|---|
+| Jamily Vitoria Ribeiro Sobrinho | AQ3036715 | J (JDBC, DAO e transações), F (filtros e listeners), L (service layer e importador), N (JNDI e pool), README |
+| Grazielle Maria Silva | AQ3038441 | W (padrões web), S (sessões e cookies), D (DTO, dashboard e API pública), A (API e Postman), README |
