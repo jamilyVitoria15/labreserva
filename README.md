@@ -143,7 +143,6 @@ Os arquivos estão em `postman/`: `LabReserva.postman_collection.json` e `LabRes
 
 A coleção tem 49 requisições com testes de status (200, 201, 204, 400, 401, 403, 404, 409 e 422).
 
-![Resultado no Collection Runner](docs/img/postman-runner.png)
 
 | Método | Endpoint | Acesso |
 |---|---|---|
@@ -182,7 +181,6 @@ Toda resposta de erro da API é JSON no formato `{"erro": "..."}`.
 ![Minhas reservas](docs/img/minhas-reservas.png)
 ![Pendentes](docs/img/admin-pendentes.png)
 ![Laboratórios](docs/img/admin-laboratorios.png)
-![Dashboard](docs/img/admin-dashboard.png)
 
 ## Autores
 
