@@ -53,6 +53,9 @@ final class RegistroDeComandos {
             }
         });
 
-        // @@ENDPOINTS@@ (a etapa A acrescenta aqui os endpoints da tabela 5.2)
+        // A01: demais endpoints da tabela 5.2, um grupo por recurso
+        ComandosAuth.registrar(roteador);
+        ComandosLaboratorio.registrar(roteador);
+        ComandosReserva.registrar(roteador);
     }
 }
