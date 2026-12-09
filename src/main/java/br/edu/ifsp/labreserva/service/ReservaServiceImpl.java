@@ -222,6 +222,15 @@ public class ReservaServiceImpl implements ReservaService {
         });
     }
 
+    @Override
+    public List<Reserva> listarReservas(Usuario usuario, StatusReserva status, Integer laboratorioId) {
+        exigirUsuario(usuario);
+        if (usuario.getPerfil() != Perfil.ADMIN) {
+            return minhasReservas(usuario);
+        }
+        return semTransacao(con -> new ReservaDAO(con).listarTodas(status, laboratorioId));
+    }
+
     // ---------- apoio ----------
 
     private void exigirUsuario(Usuario usuario) {

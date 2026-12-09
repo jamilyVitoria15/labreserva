@@ -2,6 +2,7 @@ package br.edu.ifsp.labreserva.service;
 
 import br.edu.ifsp.labreserva.model.Reserva;
 import br.edu.ifsp.labreserva.model.Usuario;
+import br.edu.ifsp.labreserva.model.enums.StatusReserva;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -50,4 +51,10 @@ public interface ReservaService {
 
     /** Regra 7: o administrador recusa uma reserva pendente. */
     Reserva recusar(Usuario admin, int reservaId);
+
+    /**
+     * A01: lista de reservas. O administrador vê todas (com filtros opcionais de status e laboratório);
+     * os demais perfis veem só as suas.
+     */
+    List<Reserva> listarReservas(Usuario usuario, StatusReserva status, Integer laboratorioId);
 }

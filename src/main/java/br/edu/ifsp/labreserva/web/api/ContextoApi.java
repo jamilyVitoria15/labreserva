@@ -70,6 +70,21 @@ public final class ContextoApi {
         return contador instanceof java.util.concurrent.atomic.AtomicInteger n ? n.get() : 0;
     }
 
+    /** Abre a sessão do usuário autenticado: novo identificador (evita fixação) e só id, nome e perfil. */
+    public void iniciarSessao(Usuario usuario) {
+        HttpSession sessao = requisicao.getSession();
+        requisicao.changeSessionId();
+        sessao.setAttribute(UsuarioLogado.ATRIBUTO_SESSAO, new UsuarioLogado(usuario));
+    }
+
+    /** Encerra a sessão, se existir. */
+    public void encerrarSessao() {
+        HttpSession sessao = requisicao.getSession(false);
+        if (sessao != null) {
+            sessao.invalidate();
+        }
+    }
+
     /** Usuário da sessão (só id, nome e perfil), ou null se não houver sessão. */
     public Usuario usuario() {
         HttpSession sessao = requisicao.getSession(false);
